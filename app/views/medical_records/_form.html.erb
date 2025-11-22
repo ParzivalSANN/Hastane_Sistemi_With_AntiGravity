@@ -1,0 +1,32 @@
+<%= form_with(model: [ @patient, @medical_record ]) do |form| %>
+  <% if @medical_record.errors.any? %>
+    <div class="alert alert-danger">
+      <h2><%= pluralize(@medical_record.errors.count, "error") %> prohibited this medical record from being saved:</h2>
+
+      <ul>
+        <% @medical_record.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :visit_date %>
+    <%= form.date_field :visit_date %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :diagnosis %>
+    <%= form.text_area :diagnosis, rows: 4 %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :prescription %>
+    <%= form.text_area :prescription, rows: 4 %>
+  </div>
+
+  <div class="form-group">
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>

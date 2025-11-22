@@ -1,0 +1,37 @@
+<%= form_with(model: appointment) do |form| %>
+  <% if appointment.errors.any? %>
+    <div class="alert alert-danger">
+      <h2><%= pluralize(appointment.errors.count, "error") %> prohibited this appointment from being saved:</h2>
+
+      <ul>
+        <% appointment.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :doctor_id %>
+    <%= form.collection_select :doctor_id, Doctor.all, :id, :full_name, { prompt: "Select Doctor" } %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :patient_id %>
+    <%= form.collection_select :patient_id, Patient.all, :id, :full_name, { prompt: "Select Patient" } %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :appointment_time %>
+    <%= form.datetime_local_field :appointment_time %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :status %>
+    <%= form.select :status, ['pending', 'confirmed', 'cancelled', 'completed'], { selected: appointment.status || 'pending' } %>
+  </div>
+
+  <div class="form-group">
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>

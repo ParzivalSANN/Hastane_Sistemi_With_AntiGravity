@@ -1,0 +1,28 @@
+<div class="dashboard">
+  <h1>Dashboard</h1>
+  
+  <div class="grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+    <div class="card">
+      <div class="card-header">Total Patients</div>
+      <div style="font-size: 2rem; font-weight: bold; color: var(--primary-color);"><%= @total_patients %></div>
+    </div>
+    
+    <div class="card">
+      <div class="card-header">Total Doctors</div>
+      <div style="font-size: 2rem; font-weight: bold; color: var(--primary-color);"><%= @total_doctors %></div>
+    </div>
+    
+    <div class="card">
+      <div class="card-header">Today's Appointments</div>
+      <div style="font-size: 2rem; font-weight: bold; color: var(--primary-color);"><%= @today_appointments %></div>
+    </div>
+  </div>
+
+  <div style="margin-top: 2rem;">
+    <h2>Quick Actions</h2>
+    <div style="display: flex; gap: 1rem;">
+      <%= link_to "New Patient", new_patient_path, class: "btn btn-primary" %>
+      <%= link_to "Book Appointment", new_appointment_path, class: "btn btn-primary" %>
+    </div>
+  </div>
+</div>

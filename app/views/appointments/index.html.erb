@@ -1,0 +1,33 @@
+<h1>Appointments</h1>
+
+<div style="margin-bottom: 1rem;">
+  <%= link_to "Book Appointment", new_appointment_path, class: "btn btn-primary" %>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Date & Time</th>
+      <th>Doctor</th>
+      <th>Patient</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @appointments.each do |appointment| %>
+      <tr>
+        <td><%= appointment.appointment_time.strftime("%B %d, %Y %H:%M") %></td>
+        <td><%= appointment.doctor.full_name %></td>
+        <td><%= appointment.patient.full_name %></td>
+        <td>
+          <span class="badge <%= appointment.status %>"><%= appointment.status.capitalize %></span>
+        </td>
+        <td>
+          <%= link_to "Show", appointment, class: "btn btn-secondary" %>
+          <%= link_to "Edit", edit_appointment_path(appointment), class: "btn btn-secondary" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

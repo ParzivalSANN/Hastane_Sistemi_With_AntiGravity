@@ -1,0 +1,29 @@
+<div class="card">
+  <div class="card-header">Appointment Details</div>
+  
+  <p>
+    <strong>Date & Time:</strong>
+    <%= @appointment.appointment_time.strftime("%B %d, %Y %H:%M") %>
+  </p>
+
+  <p>
+    <strong>Doctor:</strong>
+    <%= @appointment.doctor.full_name %>
+  </p>
+
+  <p>
+    <strong>Patient:</strong>
+    <%= @appointment.patient.full_name %>
+  </p>
+
+  <p>
+    <strong>Status:</strong>
+    <%= @appointment.status.capitalize %>
+  </p>
+
+  <div style="margin-top: 1rem;">
+    <%= link_to "Edit", edit_appointment_path(@appointment), class: "btn btn-primary" %>
+    <%= link_to "Back", appointments_path, class: "btn btn-secondary" %>
+    <%= button_to "Cancel Appointment", @appointment, method: :delete, class: "btn btn-danger", style: "display:inline-block;" %>
+  </div>
+</div>

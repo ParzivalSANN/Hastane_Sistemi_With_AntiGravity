@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Sağlık | Hastane Yönetimi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --background: #f1f5f9;
+            --surface: #ffffff;
+            --text: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--surface);
+            border-right: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-item {
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--secondary);
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: #eff6ff;
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .title {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background: #e2e8f0;
+            border-radius: 50%;
+        }
+
+        /* Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: var(--surface);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-label {
+            font-size: 0.875rem;
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+
+        .card-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Tables & Lists */
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .table-container {
+            background: var(--surface);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 16px 24px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--secondary);
+        }
+
+        /* Forms & Buttons */
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen"
+        style="display:flex; height:100vh; justify-content:center; align-items:center; background:#f1f5f9;">
+        <div
+            style="background:white; padding:40px; border-radius:12px; box-shadow:0 4px 6px rgba(0,0,0,0.1); width:350px;">
+            <h2 style="color:var(--primary); text-align:center; margin-bottom:20px;">Nexus Sağlık</h2>
+            <input type="text" id="login-email" placeholder="E-posta (doktor@hastane.com)">
+            <input type="password" id="login-password" placeholder="Şifre">
+            <button class="btn btn-primary" style="width:100%" onclick="login()">Giriş Yap</button>
+            <p id="login-error" style="color:var(--danger); text-align:center; margin-top:10px; display:none;"></p>
+        </div>
+    </div>
+
+    <!-- App Container (Hidden initially) -->
+    <div id="app-container" style="display:none; height:100vh; width:100%;">
+        <div class="sidebar">
+            <div class="brand">🏥 Nexus Sağlık</div>
+            <div class="nav-item active" onclick="nav('dashboard')">Panel</div>
+            <div class="nav-item" onclick="nav('patients')">Hastalar</div>
+            <div class="nav-item" onclick="nav('appointments')">Randevular</div>
+            <div class="nav-item" onclick="nav('polyclinic')">Poliklinik</div>
+            <div class="nav-item" onclick="nav('lab')">Laboratuvar</div>
+            <div class="nav-item" onclick="nav('pharmacy')">Eczane</div>
+            <div class="nav-item" onclick="nav('billing')">Muhasebe</div>
+            <div class="nav-item" onclick="nav('admin')">Yönetim</div>
+            <div class="nav-item" onclick="logout()" style="margin-top:auto; color:var(--danger)">Çıkış Yap</div>
+        </div>
+
+        <div class="main">
+            <div class="header">
+                <div class="title" id="page-title">Panel</div>
+                <div class="user-profile">
+                    <span id="user-name">Dr. Yönetici</span>
+                    <div class="avatar"></div>
+                </div>
+            </div>
+
+            <!-- Dashboard -->
+            <div id="dashboard" class="section active">
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-label">Toplam Hasta</div>
+                        <div class="card-value">1,248</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-label">Aktif Doktor</div>
+                        <div class="card-value">42</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-label">Bekleyen Lab</div>
+                        <div class="card-value">15</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-label">Kritik Stok</div>
+                        <div class="card-value">3</div>
+                    </div>
+                </div>
+                <div style="margin-top:20px; background:black; color:#0f0; padding:10px; font-family:monospace; height:150px; overflow-y:auto;"
+                    id="system-logs">
+                    <div>[Sistem] Başlatıldı...</div>
+                </div>
+            </div>
+
+            <!-- Patients -->
+            <div id="patients" class="section">
+                <div style="display:flex; gap:10px; margin-bottom:20px;">
+                    <input type="text" id="patient-tc" placeholder="TC Kimlik No">
+                    <button class="btn btn-primary" onclick="toggleModal('patient-modal')">Hasta Ekle</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>TC</th>
+                                <th>İsim</th>
+                                <th>Telefon</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patient-list">
+                            <tr>
+                                <td>12345678901</td>
+                                <td>Ahmet Yılmaz</td>
+                                <td>05551234567</td>
+                                <td><button class="btn btn-primary"
+                                        onclick="showToast('Bilgiler Güncellendi')">Güncelle</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Add Patient Modal -->
+                <div id="patient-modal"
+                    style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; padding:30px; box-shadow:0 20px 25px -5px rgba(0,0,0,0.1); border-radius:12px; width:400px; z-index:100;">
+                    <h3>Yeni Hasta</h3><br>
+                    <input type="text" id="p-tc" placeholder="TC Kimlik (11 hane)">
+                    <input type="text" id="p-name" placeholder="Ad Soyad">
+                    <input type="text" id="p-phone" placeholder="Telefon (05...)">
+                    <button class="btn btn-primary" onclick="addPatient()">Kaydet</button>
+                    <button class="btn" onclick="toggleModal('patient-modal')">İptal</button>
+                </div>
+            </div>
+
+            <!-- Appointments -->
+            <div id="appointments" class="section">
+                <h3>Randevu Oluştur</h3>
+                <select id="appt-dept">
+                    <option>Dahiliye</option>
+                    <option>Kardiyoloji</option>
+                </select>
+                <select id="appt-doc">
+                    <option>Dr. Zeynep Kaya</option>
+                    <option>Dr. Mehmet Öz</option>
+                </select>
+                <input type="date" id="appt-date">
+                <input type="time" id="appt-time">
+                <button class="btn btn-primary" onclick="bookAppointment()">Randevuyu Kaydet</button>
+                <div id="appt-slots" style="margin-top:20px;"></div>
+            </div>
+
+            <!-- Polyclinic -->
+            <div id="polyclinic" class="section">
+                <h3>Bekleyen Hastalar</h3>
+                <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+                    <span>Ayşe Demir (Dahiliye)</span>
+                    <button class="btn btn-primary" onclick="startExam()">Hastayı Al</button>
+                </div>
+                <div id="exam-area" style="display:none; margin-top:20px; border-top:1px solid #ccc; padding-top:20px;">
+                    <h4>Muayene Ekranı</h4>
+                    <input type="text" placeholder="Şikayet">
+                    <input type="text" placeholder="Teşhis (ICD-10)">
+                    <button class="btn btn-primary" onclick="saveExam()">Kaydet</button>
+                    <button class="btn btn-warning" onclick="requestLab()">Tetkik İste</button>
+                </div>
+            </div>
+
+            <!-- Lab -->
+            <div id="lab" class="section">
+                <h3>Laboratuvar İstekleri</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hasta</th>
+                                <th>Test</th>
+                                <th>Sonuç</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lab-list">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Pharmacy -->
+            <div id="pharmacy" class="section">
+                <h3>Eczane & Stok</h3>
+                <div class="card">
+                    <h4>Parol (500mg)</h4>
+                    <p>Stok: <span id="stock-val">50</span></p>
+                    <button class="btn btn-primary" onclick="dispenseDrug()">İlaç Ver</button>
+                </div>
+            </div>
+
+            <!-- Billing -->
+            <div id="billing" class="section">
+                <h3>Muhasebe</h3>
+                <div class="card">
+                    <h4>Ahmet Yılmaz - Muayene</h4>
+                    <p>Tutar: 500 TL (SGK: 400 TL, Hasta: 100 TL)</p>
+                    <button class="btn btn-primary" onclick="createInvoice()">Fatura Oluştur</button>
+                </div>
+            </div>
+
+            <!-- Admin -->
+            <div id="admin" class="section">
+                <h3>Personel Yönetimi</h3>
+                <input type="text" placeholder="Ad Soyad">
+                <select>
+                    <option>Doktor</option>
+                    <option>Hemşire</option>
+                </select>
+                <button class="btn btn-primary" onclick="addPersonnel()">Personel Ekle</button>
+                <div id="personnel-list" style="margin-top:20px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple State
+        let patients = ['12345678901'];
+        let appointments = [];
+        let labRequests = [];
+
+        function log(msg) {
+            const div = document.createElement('div');
+            div.innerText = `[${new Date().toLocaleTimeString()}] ${msg}`;
+            document.getElementById('system-logs').prepend(div);
+        }
+
+        function login() {
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-password').value;
+
+            if (email === 'doktor@hastane.com' && pass === '123456') {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('app-container').style.display = 'flex';
+                log('Kullanıcı giriş yaptı: ' + email);
+            } else {
+                const err = document.getElementById('login-error');
+                err.innerText = 'Kullanıcı adı veya şifre hatalı.';
+                err.style.display = 'block';
+            }
+        }
+
+        function logout() {
+            location.reload();
+        }
+
+        function nav(id) {
+            if (id === 'admin' && document.getElementById('user-name').innerText !== 'Dr. Yönetici') {
+                alert('Erişim yetkiniz yok');
+                return;
+            }
+            document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            document.getElementById('page-title').innerText = id.toUpperCase();
+        }
+
+        function toggleModal(id) {
+            const el = document.getElementById(id);
+            el.style.display = el.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function addPatient() {
+            const tc = document.getElementById('p-tc').value;
+            if (patients.includes(tc)) {
+                alert('Bu T.C. kimlik numarasıyla kayıt bulunmaktadır.');
+                return;
+            }
+            patients.push(tc);
+            const tbody = document.getElementById('patient-list');
+            tbody.innerHTML += `<tr><td>${tc}</td><td>Yeni Hasta</td><td>0555...</td><td><button class="btn btn-primary">Güncelle</button></td></tr>`;
+            toggleModal('patient-modal');
+            showToast('Hasta kaydı başarıyla oluşturulur.');
+            log('Yeni hasta eklendi: ' + tc);
+        }
+
+        function bookAppointment() {
+            const time = document.getElementById('appt-time').value;
+            if (appointments.includes(time)) {
+                alert('Bu saat doludur');
+                return;
+            }
+            appointments.push(time);
+            showToast('Randevu sistemine eklenir.');
+            log('Randevu oluşturuldu: ' + time);
+            // Simulate SMS
+            log('SMS Gönderildi: Randevunuz oluşturuldu.');
+        }
+
+        function startExam() {
+            document.getElementById('exam-area').style.display = 'block';
+            showToast('Hasta Muayenede');
+        }
+
+        function saveExam() {
+            showToast('Muayene başarıyla kaydedilir.');
+            log('Muayene tamamlandı.');
+            // E-Nabız Mock
+            log('E-Nabız: Gönderildi');
+        }
+
+        function requestLab() {
+            labRequests.push({ test: 'Tam Kan Sayımı', status: 'Bekliyor' });
+            const tbody = document.getElementById('lab-list');
+            tbody.innerHTML += `<tr><td>Ayşe Demir</td><td>Tam Kan</td><td><input type="text" placeholder="Sonuç"><button class="btn btn-primary" onclick="saveLabResult(this)">Kaydet</button></td><td>-</td></tr>`;
+            showToast('Tetkik laboratuvar listesine düşer.');
+        }
+
+        function saveLabResult(btn) {
+            btn.parentElement.innerHTML = '13.4';
+            showToast('Sonuç sistemde kaydedilir.');
+            log('Lab sonucu girildi.');
+        }
+
+        function dispenseDrug() {
+            const stock = document.getElementById('stock-val');
+            let val = parseInt(stock.innerText);
+            if (val > 0) {
+                stock.innerText = val - 1;
+                showToast('İlaç stok adedi otomatik düşer.');
+            } else {
+                alert('Stok yetersiz');
+            }
+        }
+
+        function createInvoice() {
+            showToast('Fatura başarıyla üretilir.');
+            log('Fatura kesildi.');
+        }
+
+        function addPersonnel() {
+            const div = document.getElementById('personnel-list');
+            div.innerHTML += '<div>Yeni Personel Eklendi</div>';
+            showToast('Yeni personel listede görünür.');
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.position = 'fixed';
+            toast.style.bottom = '20px';
+            toast.style.right = '20px';
+            toast.style.background = '#10b981';
+            toast.style.color = 'white';
+            toast.style.padding = '12px 24px';
+            toast.style.borderRadius = '8px';
+            toast.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+            toast.style.zIndex = '1000';
+            toast.innerText = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+    </script>
+</body>
+
+</html>

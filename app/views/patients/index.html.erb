@@ -1,0 +1,31 @@
+<h1>Patients</h1>
+
+<div style="margin-bottom: 1rem;">
+  <%= link_to "New Patient", new_patient_path, class: "btn btn-primary" %>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Identity Number</th>
+      <th>Date of Birth</th>
+      <th>Phone</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @patients.each do |patient| %>
+      <tr>
+        <td><%= patient.full_name %></td>
+        <td><%= patient.identity_number %></td>
+        <td><%= patient.date_of_birth %></td>
+        <td><%= patient.phone %></td>
+        <td>
+          <%= link_to "Show", patient, class: "btn btn-secondary" %>
+          <%= link_to "Edit", edit_patient_path(patient), class: "btn btn-secondary" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,29 @@
+<h1>Doctors</h1>
+
+<div style="margin-bottom: 1rem;">
+  <%= link_to "New Doctor", new_doctor_path, class: "btn btn-primary" %>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Specialization</th>
+      <th>Department</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @doctors.each do |doctor| %>
+      <tr>
+        <td><%= doctor.full_name %></td>
+        <td><%= doctor.specialization %></td>
+        <td><%= doctor.department&.name %></td>
+        <td>
+          <%= link_to "Show", doctor, class: "btn btn-secondary" %>
+          <%= link_to "Edit", edit_doctor_path(doctor), class: "btn btn-secondary" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

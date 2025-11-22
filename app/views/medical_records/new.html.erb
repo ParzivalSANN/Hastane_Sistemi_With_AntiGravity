@@ -1,0 +1,9 @@
+<h1>New Medical Record for <%= @patient.full_name %></h1>
+
+<%= render "form", medical_record: @medical_record %>
+
+<br>
+
+<div>
+  <%= link_to "Back to Patient", patient_path(@patient), class: "btn btn-secondary" %>
+</div>
